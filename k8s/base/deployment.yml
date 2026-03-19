@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aza-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aza-api
+  template:
+    metadata:
+      labels:
+        app: aza-api
+    spec:
+      containers:
+        - name: api
+          image: aza:latest
+          ports:
+            - containerPort: 3000

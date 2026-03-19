@@ -1,0 +1,28 @@
+version: '3.9'
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_WRITE_URL=postgres://aza:aza@postgres:5432/aza
+      - DATABASE_READ_URL=postgres://aza:aza@postgres:5432/aza
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: aza
+      POSTGRES_PASSWORD: aza
+      POSTGRES_DB: aza
+    ports:
+      - "5432:5432"
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"

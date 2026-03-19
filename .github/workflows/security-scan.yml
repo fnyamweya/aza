@@ -1,0 +1,9 @@
+name: Security Scan
+on:
+  schedule:
+    - cron: '0 2 * * *'
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "security scan placeholder"

@@ -1,0 +1,8 @@
+name: DB Migration
+on:
+  workflow_dispatch:
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "db migration pipeline placeholder"
